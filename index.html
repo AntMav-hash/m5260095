@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#15172b">
+    <title>Color Clash</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">A colorful card game</p>
+          <h1>Color Clash</h1>
+        </div>
+        <button class="button button-quiet" id="new-game" type="button">New game</button>
+      </header>
+
+      <section class="table" aria-label="Game table">
+        <div class="opponents" id="opponents" aria-label="Computer players"></div>
+        <div class="center-stage">
+          <div class="pile">
+            <span class="pile-label">Draw pile</span>
+            <button class="card card-back" id="draw-pile" type="button" aria-label="Draw a card">
+              <span>CC</span>
+            </button>
+            <span class="pile-count" id="deck-count"></span>
+          </div>
+          <div class="discard">
+            <span class="pile-label">Play pile</span>
+            <div class="card-slot" id="discard-pile"></div>
+            <span class="current-color" id="current-color"></span>
+          </div>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="player-area" aria-label="Your hand">
+        <div class="hand-heading">
+          <div>
+            <p class="eyebrow">Your turn</p>
+            <h2>Your hand <span class="hand-count" id="hand-count"></span></h2>
+          </div>
+          <button class="button button-draw" id="draw-button" type="button">Draw a card</button>
+        </div>
+        <div class="hand" id="player-hand"></div>
+      </section>
+
+      <p class="rules">Match the color or symbol on the play pile. Wild cards change the color; action cards skip, reverse, or make the next player draw.</p>
+    </main>
+
+    <dialog id="color-dialog" aria-labelledby="color-title">
+      <form method="dialog">
+        <h2 id="color-title">Choose a color</h2>
+        <div class="color-options">
+          <button class="color-choice red" value="red" aria-label="Red"></button>
+          <button class="color-choice blue" value="blue" aria-label="Blue"></button>
+          <button class="color-choice green" value="green" aria-label="Green"></button>
+          <button class="color-choice yellow" value="yellow" aria-label="Yellow"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
